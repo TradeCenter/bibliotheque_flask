@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block titre %}Accueil{% endblock %}
+
+{% block contenu %}
+<h1>🏠 Tableau de bord</h1>
+
+<!-- Cartes statistiques -->
+<div class="grille-stats">
+    <div class="carte-stat">
+        <div class="icone">👤</div>
+        <div class="nombre">{{ nb_inscrits }}</div>
+        <div class="label-stat">Inscrits</div>
+    </div>
+    <div class="carte-stat vert">
+        <div class="icone">📚</div>
+        <div class="nombre">{{ nb_livres }}</div>
+        <div class="label-stat">Livres</div>
+    </div>
+    <div class="carte-stat orange">
+        <div class="icone">📖</div>
+        <div class="nombre">{{ nb_emprunts }}</div>
+        <div class="label-stat">Emprunts en cours</div>
+    </div>
+    <div class="carte-stat alerte">
+        <div class="icone">🚨</div>
+        <div class="nombre" style="color:var(--rouge)">{{ nb_retards }}</div>
+        <div class="label-stat">Retards > 10 jours</div>
+    </div>
+</div>
+
+<!-- Raccourcis rapides -->
+<h1>⚡ Actions rapides</h1>
+<div style="display:flex; gap:1rem; flex-wrap:wrap; margin-top:0.5rem;">
+    <a href="/inscrits/ajouter" class="btn btn-primaire">➕ Nouvel inscrit</a>
+    <a href="/emprunts/ajouter" class="btn btn-vert">📖 Nouvel emprunt</a>
+    <a href="/alertes"          class="btn btn-orange">🚨 Voir les retards</a>
+    <a href="/stats"            class="btn btn-primaire">📊 Statistiques auteurs</a>
+</div>
+{% endblock %}

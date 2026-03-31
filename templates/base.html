@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📚 Bibliothèque — {% block titre %}{% endblock %}</title>
+    <style>
+        /* ── Variables de couleurs ── */
+        :root {
+            --bleu:      #1a3a5c;
+            --bleu-clair:#2563eb;
+            --accent:    #f59e0b;
+            --vert:      #16a34a;
+            --rouge:     #dc2626;
+            --orange:    #ea580c;
+            --gris-clair:#f1f5f9;
+            --gris:      #64748b;
+            --blanc:     #ffffff;
+            --texte:     #1e293b;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: var(--gris-clair);
+            color: var(--texte);
+            min-height: 100vh;
+        }
+
+        /* ── Barre de navigation ── */
+        nav {
+            background: var(--bleu);
+            padding: 0 2rem;
+            display: flex;
+            align-items: center;
+            gap: 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+        }
+
+        nav .logo {
+            color: var(--accent);
+            font-size: 1.4rem;
+            font-weight: 700;
+            padding: 1rem 2rem 1rem 0;
+            border-right: 2px solid rgba(255,255,255,0.1);
+            margin-right: 1rem;
+            text-decoration: none;
+        }
+
+        nav a {
+            color: rgba(255,255,255,0.75);
+            text-decoration: none;
+            padding: 1.1rem 1.2rem;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.2s;
+            border-bottom: 3px solid transparent;
+        }
+
+        nav a:hover, nav a.actif {
+            color: var(--blanc);
+            border-bottom-color: var(--accent);
+            background: rgba(255,255,255,0.05);
+        }
+
+        /* ── Contenu principal ── */
+        main {
+            max-width: 1100px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+        }
+
+        h1 {
+            font-size: 1.8rem;
+            color: var(--bleu);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 3px solid var(--accent);
+            display: inline-block;
+        }
+
+        /* ── Messages Flash ── */
+        .flash {
+            padding: 0.9rem 1.2rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .flash.success { background: #dcfce7; color: #166534; border-left: 4px solid var(--vert); }
+        .flash.danger  { background: #fee2e2; color: #991b1b; border-left: 4px solid var(--rouge); }
+
+        /* ── Tableaux ── */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--blanc);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.07);
+        }
+
+        thead {
+            background: var(--bleu);
+            color: var(--blanc);
+        }
+
+        th, td {
+            padding: 0.85rem 1rem;
+            text-align: left;
+            font-size: 0.9rem;
+        }
+
+        tr:not(:last-child) td { border-bottom: 1px solid #e2e8f0; }
+        tbody tr:hover { background: #f8fafc; }
+
+        /* ── Badges de statut ── */
+        .badge {
+            padding: 0.25rem 0.7rem;
+            border-radius: 20px;
+            font-size: 0.78rem;
+            font-weight: 600;
+        }
+        .badge.en-cours  { background: #dbeafe; color: #1d4ed8; }
+        .badge.rendu     { background: #dcfce7; color: #166534; }
+        .badge.en-retard { background: #fee2e2; color: #991b1b; }
+
+        /* ── Boutons ── */
+        .btn {
+            display: inline-block;
+            padding: 0.6rem 1.2rem;
+            border-radius: 7px;
+            text-decoration: none;
+            font-size: 0.875rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s;
+        }
+        .btn-primaire  { background: var(--bleu-clair); color: var(--blanc); }
+        .btn-primaire:hover  { background: #1d4ed8; }
+        .btn-vert      { background: var(--vert); color: var(--blanc); }
+        .btn-vert:hover      { background: #15803d; }
+        .btn-orange    { background: var(--orange); color: var(--blanc); }
+        .btn-orange:hover    { background: #c2410c; }
+
+        /* ── Formulaires ── */
+        .carte-form {
+            background: var(--blanc);
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.07);
+            max-width: 550px;
+        }
+
+        .champ { margin-bottom: 1.2rem; }
+
+        label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--gris);
+            margin-bottom: 0.4rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 0.7rem 0.9rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 7px;
+            font-size: 0.95rem;
+            transition: border-color 0.2s;
+            outline: none;
+        }
+
+        input:focus, select:focus { border-color: var(--bleu-clair); }
+
+        /* ── Cartes statistiques ── */
+        .grille-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.2rem;
+            margin-bottom: 2rem;
+        }
+
+        .carte-stat {
+            background: var(--blanc);
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.07);
+            border-top: 4px solid var(--bleu-clair);
+            text-align: center;
+        }
+
+        .carte-stat.alerte { border-top-color: var(--rouge); }
+        .carte-stat.vert   { border-top-color: var(--vert); }
+        .carte-stat.orange { border-top-color: var(--orange); }
+
+        .carte-stat .nombre {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--bleu);
+            line-height: 1;
+        }
+
+        .carte-stat .alerte .nombre { color: var(--rouge); }
+
+        .carte-stat .label-stat {
+            font-size: 0.85rem;
+            color: var(--gris);
+            margin-top: 0.4rem;
+        }
+
+        .carte-stat .icone { font-size: 2rem; margin-bottom: 0.5rem; }
+
+        /* ── Boîte résultats stats ── */
+        .boite-stats {
+            background: var(--blanc);
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.07);
+            margin-top: 1.5rem;
+            border-left: 5px solid var(--bleu-clair);
+        }
+
+        .boite-stats h3 {
+            color: var(--bleu);
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .ligne-stat {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.7rem 0;
+            border-bottom: 1px solid #f1f5f9;
+            font-size: 0.95rem;
+        }
+
+        .ligne-stat:last-child { border-bottom: none; }
+        .ligne-stat .valeur { font-weight: 700; color: var(--bleu-clair); }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: var(--gris);
+            font-size: 0.8rem;
+            margin-top: 3rem;
+        }
+    </style>
+</head>
+<body>
+
+<!-- ── Navigation ── -->
+<nav>
+    <a href="/" class="logo">📚 Bibliothèque</a>
+    <a href="/"              {% if request.path == '/' %}class="actif"{% endif %}>🏠 Accueil</a>
+    <a href="/inscrits"      {% if '/inscrits' in request.path %}class="actif"{% endif %}>👤 Inscrits</a>
+    <a href="/emprunts"      {% if '/emprunts' in request.path %}class="actif"{% endif %}>📖 Emprunts</a>
+    <a href="/alertes"       {% if '/alertes'  in request.path %}class="actif"{% endif %}>🚨 Alertes Retards</a>
+    <a href="/stats"         {% if '/stats'    in request.path %}class="actif"{% endif %}>📊 Statistiques</a>
+</nav>
+
+<!-- ── Messages Flash ── -->
+<main>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for categorie, message in messages %}
+            <div class="flash {{ categorie }}">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    {% block contenu %}{% endblock %}
+</main>
+
+<footer>Bibliothèque — TP M1 BD Relationnelle 2025-2026  GNEPRE & DIAKITE </footer>
+
+</body>
+</html>

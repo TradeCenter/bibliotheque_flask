@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block titre %}Nouvel emprunt{% endblock %}
+
+{% block contenu %}
+<h1>➕ Enregistrer un emprunt</h1>
+
+<div class="carte-form">
+    <form method="POST">
+        <div class="champ">
+            <label>Inscrit *</label>
+            <select name="num_inscrit" required>
+                <option value="">-- Sélectionner un inscrit --</option>
+                {% for i in inscrits %}
+                <option value="{{ i.NUM_INSCRIT }}">{{ i.Nom }} {{ i.Prenoms }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="champ">
+            <label>Exemplaire disponible *</label>
+            <select name="reference" required>
+                <option value="">-- Sélectionner un exemplaire --</option>
+                {% for ex in exemplaires %}
+                <option value="{{ ex.REFERENCE }}">{{ ex.REFERENCE }} — {{ ex.Titre }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="champ">
+            <label>Délai accordé (jours, max 30) *</label>
+            <input type="number" name="delai" min="1" max="30" value="14" required>
+        </div>
+        <p style="font-size:0.85rem; color:var(--gris); margin-bottom:1rem;">
+            📅 Date d'emprunt : <strong>aujourd'hui ({{ today }})</strong>
+        </p>
+        <div style="display:flex; gap:1rem;">
+            <button type="submit" class="btn btn-vert">✅ Enregistrer</button>
+            <a href="/emprunts" class="btn btn-primaire">← Retour</a>
+        </div>
+        <h2> GNEPRE & DIAKITE</h2>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block titre %}Statistiques Auteurs{% endblock %}
+
+{% block contenu %}
+<h1>📊 Statistiques par auteur</h1>
+
+<div class="carte-form">
+    <form method="GET">
+        <div class="champ">
+            <label>Sélectionner un auteur</label>
+            <select name="auteur_id" onchange="this.form.submit()">
+                <option value="">-- Choisir un auteur --</option>
+                {% for a in auteurs %}
+                <option value="{{ a.AUT_ID }}"
+                    {% if aut_id is defined and aut_id == a.AUT_ID %}selected{% endif %}>
+                    {{ a.Nom }} {{ a.Prenoms }}
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+    </form>
+</div>
+
+<!-- Ce formulaire GET redirige via JavaScript -->
+<script>
+    document.querySelector('select[name="auteur_id"]').addEventListener('change', function() {
+        if (this.value) window.location.href = '/stats/' + this.value;
+    });
+</script>
+
+{% if stats %}
+<div class="boite-stats">
+    <h3>📋 Résultats pour : {{ stats.auteur.Nom }} {{ stats.auteur.Prenoms }}</h3>
+    <div class="ligne-stat">
+        <span>📚 Nombre total d'ouvrages écrits</span>
+        <span class="valeur">{{ stats.nb_ouvrages }}</span>
+    </div>
+    <div class="ligne-stat">
+        <span>📖 Nombre total d'emprunts générés</span>
+        <span class="valeur">{{ stats.nb_emprunts }}</span>
+    </div>
+    <div class="ligne-stat">
+        <span>🏷️ Genre littéraire le plus fréquent</span>
+        <span class="valeur">{{ stats.genre }}</span>
+    </div>
+</div>
+{% endif %}
+{% endblock %}

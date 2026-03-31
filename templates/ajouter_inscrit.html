@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block titre %}Ajouter un inscrit{% endblock %}
+
+{% block contenu %}
+<h1>➕ Ajouter un inscrit</h1>
+
+<div class="carte-form">
+    <form method="POST">
+        <div class="champ">
+            <label>Nom *</label>
+            <input type="text" name="nom" placeholder="Ex : Gnepre" required>
+        </div>
+        <div class="champ">
+            <label>Prénom(s)</label>
+            <input type="text" name="prenoms" placeholder="Ex : Georgino">
+        </div>
+        <div class="champ">
+            <label>Adresse</label>
+            <input type="text" name="adresse" placeholder="Ex : 12 rue de la Paix">
+        </div>
+        <div class="champ">
+            <label>Téléphone</label>
+            <input type="text" name="phone" placeholder="Ex : 0600000001">
+        </div>
+        <div class="champ">
+            <label>Email</label>
+            <input type="email" name="email" placeholder="Ex : gbelegnepre@gmail.com">
+        </div>
+        <div style="display:flex; gap:1rem; margin-top:1.5rem;">
+            <button type="submit" class="btn btn-vert">✅ Enregistrer</button>
+            <a href="/inscrits" class="btn btn-primaire">← Retour</a>
+        </div>
+        <h2> GNEPRE & DIAKITE</h2>
+    </form>
+</div>
+{% endblock %}

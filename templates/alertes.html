@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block titre %}Alertes Retards{% endblock %}
+
+{% block contenu %}
+<h1>🚨 Alertes — Retards > 10 jours</h1>
+
+{% if retards %}
+<p style="color:var(--rouge); font-weight:600; margin-bottom:1rem;">
+    ⚠️ {{ retards|length }} emprunt(s) en retard de plus de 10 jours détecté(s).
+</p>
+<table>
+    <thead>
+        <tr>
+            <th>Nom</th>
+            <th>Prénom(s)</th>
+            <th>Téléphone</th>
+            <th>Email</th>
+            <th>Référence</th>
+            <th>Date emprunt</th>
+            <th>Date limite</th>
+            <th>Retard</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for r in retards %}
+        <tr style="background:#fff5f5;">
+            <td><strong>{{ r.Nom }}</strong></td>
+            <td>{{ r.Prenoms }}</td>
+            <td>{{ r.Phone or '—' }}</td>
+            <td>{{ r.Email or '—' }}</td>
+            <td><code>{{ r.REFERENCE }}</code></td>
+            <td>{{ r.Date_emprunt }}</td>
+            <td>{{ r.Date_limite }}</td>
+            <td>
+                <span class="badge en-retard">
+                    🚨 {{ r.jours_retard }} jours
+                </span>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<div style="background:#dcfce7; border-radius:10px; padding:2rem; text-align:center; color:#166534;">
+    <div style="font-size:3rem;">✅</div>
+    <p style="font-weight:600; margin-top:0.5rem;">Aucun retard détecté. Tous les emprunts sont dans les délais !</p>
+</div>
+{% endif %}
+{% endblock %}

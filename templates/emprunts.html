@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block titre %}Emprunts{% endblock %}
+
+{% block contenu %}
+<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem;">
+    <h1>📖 Gestion des emprunts</h1>
+    <a href="/emprunts/ajouter" class="btn btn-vert">➕ Nouvel emprunt</a>
+</div>
+
+{% if emprunts %}
+<table>
+    <thead>
+        <tr>
+            <th>#</th>
+            <th>Inscrit</th>
+            <th>Référence</th>
+            <th>Date emprunt</th>
+            <th>Délai</th>
+            <th>Date limite</th>
+            <th>Statut</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for e in emprunts %}
+        <tr>
+            <td style="color:var(--gris)">{{ e.EMP_ID }}</td>
+            <td><strong>{{ e.Nom }} {{ e.Prenoms }}</strong></td>
+            <td><code>{{ e.REFERENCE }}</code></td>
+            <td>{{ e.Date_emprunt }}</td>
+            <td>{{ e.Delai }} jours</td>
+            <td>{{ e.Date_limite }}</td>
+            <td>
+                {% if e.statut == 'Rendu' %}
+                    <span class="badge rendu">✅ Rendu</span>
+                {% elif e.statut == 'En retard' %}
+                    <span class="badge en-retard">🚨 En retard</span>
+                {% else %}
+                    <span class="badge en-cours">📖 En cours</span>
+                {% endif %}
+            </td>
+            <td>
+                {% if e.statut != 'Rendu' %}
+                <a href="/emprunts/retour/{{ e.EMP_ID }}"
+                   class="btn btn-vert"
+                   onclick="return confirm('Confirmer le retour de cet exemplaire ?')"
+                   style="padding:0.35rem 0.8rem; font-size:0.8rem;">
+                   📥 Retour
+                </a>
+                {% else %}
+                <span style="color:var(--gris); font-size:0.85rem;">—</span>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p style="color:var(--gris); padding:2rem; text-align:center;">Aucun emprunt enregistré.</p>
+{% endif %}
+{% endblock %}

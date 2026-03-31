@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block titre %}Inscrits{% endblock %}
+
+{% block contenu %}
+<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem;">
+    <h1>👤 Liste des inscrits</h1>
+    <a href="/inscrits/ajouter" class="btn btn-primaire">➕ Ajouter un inscrit</a>
+</div>
+
+{% if inscrits %}
+<table>
+    <thead>
+        <tr>
+            <th>#</th>
+            <th>Nom</th>
+            <th>Prénom(s)</th>
+            <th>Téléphone</th>
+            <th>Email</th>
+            <th>Score fidélité</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for i in inscrits %}
+        <tr>
+            <td style="color:var(--gris)">{{ i.NUM_INSCRIT }}</td>
+            <td><strong>{{ i.Nom }}</strong></td>
+            <td>{{ i.Prenoms or '—' }}</td>
+            <td>{{ i.Phone or '—' }}</td>
+            <td>{{ i.Email or '—' }}</td>
+            <td>
+                <span style="font-weight:700; color:{% if i.score_fidelite >= 0 %}var(--vert){% else %}var(--rouge){% endif %}">
+                    {{ i.score_fidelite }} pts
+                </span>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p style="color:var(--gris); padding:2rem; text-align:center;">Aucun inscrit trouvé.</p>
+{% endif %}
+{% endblock %}

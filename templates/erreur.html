@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block titre %}Erreur{% endblock %}
+
+{% block contenu %}
+<div style="text-align:center; padding:3rem;">
+    <div style="font-size:4rem;">❌</div>
+    <h2 style="color:var(--rouge); margin:1rem 0;">Erreur de connexion à la base de données</h2>
+    <p style="color:var(--gris); max-width:500px; margin:0 auto 2rem;">{{ message }}</p>
+    <p style="font-size:0.85rem; color:var(--gris);">
+        Vérifie que MySQL est bien démarré et que les identifiants dans <code>app.py</code> sont corrects.
+    </p>
+    <a href="/" class="btn btn-primaire" style="margin-top:1.5rem;">← Retour à l'accueil</a>
+</div>
+{% endblock %}
